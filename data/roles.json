@@ -1,0 +1,1681 @@
+{
+  "version": "1.0.0",
+  "language": "zh-CN",
+  "scope": "2021年个人信息保护法；覆盖所给法规树全部已有CI流角色，并扩展常见处理、权利行使、监督和适用范围角色。角色识别按活动进行。",
+  "source": {
+    "file": "中华人民共和国个人信息保护法_ci_tree.json",
+    "schema_version": "2.0-ci-provisional",
+    "sha256": "2b12b024928d65ff17981f6bf4013bf0f64ca7977a62f7a2c0282b2cf32508b4"
+  },
+  "review_status": "结构及引用已校验，法律解释待复核",
+  "mapping_contract": {
+    "ci_slots": [
+      "sender_role",
+      "receiver_role",
+      "subject_role"
+    ],
+    "instance_key": [
+      "activity_id",
+      "entity_id"
+    ],
+    "policy": [
+      "以场景原句证明事实，再用recognition比对。角色可并存；确定、候选、未说明分别记录。",
+      "CI位置根据实际事件指定。同一实体可同时为发送者和信息主体；法定称谓不自动绑定CI位置。",
+      "is_a边可向上继承角色；其他边描述条文语境下可能的关系，不能据此推断行为已发生、已获许可或已满足义务。",
+      "tree_bindings仅解释指定节点和流序号中的原标注。any_of表示法条列举的备选角色，unspecified保留原树空值。",
+      "信息属性、目的、同意和主体同一性仍使用原CI字段，不作为角色节点。"
+    ]
+  },
+  "roles": [
+    {
+      "id": "subject",
+      "label": "信息主体",
+      "label_basis": "normalized",
+      "recognition": "信息可关联到该已识别或可识别的自然人",
+      "evidence": [
+        {
+          "node_id": "pipl_2021.art4.p1",
+          "quote": "个人信息是以电子或者其他方式记录的与已识别或者可识别的自然人有关的各种信息，不包括匿名化处理后的信息。"
+        }
+      ]
+    },
+    {
+      "id": "actor",
+      "label": "组织或个人",
+      "label_basis": "normalized",
+      "recognition": "条款对任何组织或个人作一般规定，具体身份尚待辨别",
+      "evidence": [
+        {
+          "node_id": "pipl_2021.art10.p1",
+          "quote": "任何组织、个人不得非法收集、使用、加工、传输他人个人信息，不得非法买卖、提供或者公开他人个人信息；不得从事危害国家安全、公共利益的个人信息处理活动。"
+        }
+      ]
+    },
+    {
+      "id": "handler",
+      "label": "个人信息处理者",
+      "label_basis": "verbatim",
+      "recognition": "该组织或个人自主决定本次处理目的和处理方式",
+      "evidence": [
+        {
+          "node_id": "pipl_2021.art73.p1.item1",
+          "quote": "个人信息处理者，是指在个人信息处理活动中自主决定处理目的、处理方式的组织、个人。"
+        }
+      ]
+    },
+    {
+      "id": "joint",
+      "label": "共同决定处理目的和方式的处理者",
+      "label_basis": "normalized",
+      "recognition": "两个以上处理者共同决定同一活动的目的和方式",
+      "evidence": [
+        {
+          "node_id": "pipl_2021.art20.p1",
+          "quote": "两个以上的个人信息处理者共同决定个人信息的处理目的和处理方式的，应当约定各自的权利和义务。但是，该约定不影响个人向其中任何一个个人信息处理者要求行使本法规定的权利。"
+        }
+      ]
+    },
+    {
+      "id": "principal",
+      "label": "委托方",
+      "label_basis": "normalized",
+      "recognition": "处理者将特定处理活动委托他人",
+      "evidence": [
+        {
+          "node_id": "pipl_2021.art21.p1",
+          "quote": "个人信息处理者委托处理个人信息的，应当与受托人约定委托处理的目的、期限、处理方式、个人信息的种类、保护措施以及双方的权利和义务等，并对受托人的个人信息处理活动进行监督。"
+        }
+      ]
+    },
+    {
+      "id": "entrusted",
+      "label": "受托人",
+      "label_basis": "verbatim",
+      "recognition": "受委托按约定目的和处理方式处理",
+      "evidence": [
+        {
+          "node_id": "pipl_2021.art21.p2",
+          "quote": "受托人应当按照约定处理个人信息，不得超出约定的处理目的、处理方式等处理个人信息；委托合同不生效、无效、被撤销或者终止的，受托人应当将个人信息返还个人信息处理者或者予以删除，不得保留。"
+        }
+      ]
+    },
+    {
+      "id": "subentrusted",
+      "label": "转委托的承接方",
+      "label_basis": "normalized",
+      "recognition": "受托人将处理工作再次委托给该方；原处理者是否同意另行核验",
+      "evidence": [
+        {
+          "node_id": "pipl_2021.art21.p3",
+          "quote": "未经个人信息处理者同意，受托人不得转委托他人处理个人信息。"
+        }
+      ]
+    },
+    {
+      "id": "predecessor",
+      "label": "转移前的处理者",
+      "label_basis": "normalized",
+      "recognition": "因合并、分立、解散、破产等原因转移信息",
+      "evidence": [
+        {
+          "node_id": "pipl_2021.art22.p1",
+          "quote": "个人信息处理者因合并、分立、解散、被宣告破产等原因需要转移个人信息的，应当向个人告知接收方的名称或者姓名和联系方式。接收方应当继续履行个人信息处理者的义务。接收方变更原先的处理目的、处理方式的，应当依照本法规定重新取得个人同意。"
+        }
+      ]
+    },
+    {
+      "id": "successor",
+      "label": "承接转移的接收方",
+      "label_basis": "normalized",
+      "recognition": "承接上述组织变动引起的信息转移",
+      "evidence": [
+        {
+          "node_id": "pipl_2021.art22.p1",
+          "quote": "个人信息处理者因合并、分立、解散、被宣告破产等原因需要转移个人信息的，应当向个人告知接收方的名称或者姓名和联系方式。接收方应当继续履行个人信息处理者的义务。接收方变更原先的处理目的、处理方式的，应当依照本法规定重新取得个人同意。"
+        }
+      ]
+    },
+    {
+      "id": "other_handler",
+      "label": "其他个人信息处理者",
+      "label_basis": "verbatim",
+      "recognition": "接受提供的信息，且在所评活动中具备处理者身份",
+      "evidence": [
+        {
+          "node_id": "pipl_2021.art23.p1",
+          "quote": "个人信息处理者向其他个人信息处理者提供其处理的个人信息的，应当向个人告知接收方的名称或者姓名、联系方式、处理目的、处理方式和个人信息的种类，并取得个人的单独同意。接收方应当在上述处理目的、处理方式和个人信息的种类等范围内处理个人信息。接收方变更原先的处理目的、处理方式的，应当依照本法规定重新取得个人同意。"
+        }
+      ]
+    },
+    {
+      "id": "public",
+      "label": "公开披露的受众",
+      "label_basis": "normalized",
+      "recognition": "场景明确向不特定公众公开",
+      "evidence": [
+        {
+          "node_id": "pipl_2021.art25.p1",
+          "quote": "个人信息处理者不得公开其处理的个人信息，取得个人单独同意的除外。"
+        }
+      ]
+    },
+    {
+      "id": "overseas_recipient",
+      "label": "境外接收方",
+      "label_basis": "verbatim",
+      "recognition": "本次信息从境内向境外提供，由该方接收",
+      "evidence": [
+        {
+          "node_id": "pipl_2021.art39.p1",
+          "quote": "个人信息处理者向中华人民共和国境外提供个人信息的，应当向个人告知境外接收方的名称或者姓名、联系方式、处理目的、处理方式、个人信息的种类以及个人向境外接收方行使本法规定权利的方式和程序等事项，并取得个人的单独同意。"
+        }
+      ]
+    },
+    {
+      "id": "foreign_authority",
+      "label": "外国司法或者执法机构",
+      "label_basis": "verbatim",
+      "recognition": "外国司法或执法机构请求境内存储的个人信息",
+      "evidence": [
+        {
+          "node_id": "pipl_2021.art41.p1",
+          "quote": "中华人民共和国主管机关根据有关法律和中华人民共和国缔结或者参加的国际条约、协定，或者按照平等互惠原则，处理外国司法或者执法机构关于提供存储于境内个人信息的请求。非经中华人民共和国主管机关批准，个人信息处理者不得向外国司法或者执法机构提供存储于中华人民共和国境内的个人信息。"
+        }
+      ]
+    },
+    {
+      "id": "listed_recipient",
+      "label": "被列入限制或者禁止提供清单的境外主体",
+      "label_basis": "normalized",
+      "recognition": "有证据表明该境外组织或个人已被列入所述清单",
+      "evidence": [
+        {
+          "node_id": "pipl_2021.art42.p1",
+          "quote": "境外的组织、个人从事侵害中华人民共和国公民的个人信息权益，或者危害中华人民共和国国家安全、公共利益的个人信息处理活动的，国家网信部门可以将其列入限制或者禁止个人信息提供清单，予以公告，并采取限制或者禁止向其提供个人信息等措施。"
+        }
+      ]
+    },
+    {
+      "id": "designated",
+      "label": "个人指定的个人信息处理者",
+      "label_basis": "normalized",
+      "recognition": "个人请求转移信息并指定该处理者",
+      "evidence": [
+        {
+          "node_id": "pipl_2021.art45.p3",
+          "quote": "个人请求将个人信息转移至其指定的个人信息处理者，符合国家网信部门规定条件的，个人信息处理者应当提供转移的途径。"
+        }
+      ]
+    },
+    {
+      "id": "overseas_handler",
+      "label": "境外个人信息处理者",
+      "label_basis": "normalized",
+      "recognition": "处理者位于境外；第53条的适用另核第3条第二款",
+      "evidence": [
+        {
+          "node_id": "pipl_2021.art53.p1",
+          "quote": "本法第三条第二款规定的中华人民共和国境外的个人信息处理者，应当在中华人民共和国境内设立专门机构或者指定代表，负责处理个人信息保护相关事务，并将有关机构的名称或者代表的姓名、联系方式等报送履行个人信息保护职责的部门。"
+        }
+      ]
+    },
+    {
+      "id": "representative",
+      "label": "境内代表",
+      "label_basis": "normalized",
+      "recognition": "境外处理者指定其在境内处理保护相关事务",
+      "evidence": [
+        {
+          "node_id": "pipl_2021.art53.p1",
+          "quote": "本法第三条第二款规定的中华人民共和国境外的个人信息处理者，应当在中华人民共和国境内设立专门机构或者指定代表，负责处理个人信息保护相关事务，并将有关机构的名称或者代表的姓名、联系方式等报送履行个人信息保护职责的部门。"
+        }
+      ]
+    },
+    {
+      "id": "office",
+      "label": "境内专门机构",
+      "label_basis": "normalized",
+      "recognition": "境外处理者在境内设立该机构办理保护相关事务",
+      "evidence": [
+        {
+          "node_id": "pipl_2021.art53.p1",
+          "quote": "本法第三条第二款规定的中华人民共和国境外的个人信息处理者，应当在中华人民共和国境内设立专门机构或者指定代表，负责处理个人信息保护相关事务，并将有关机构的名称或者代表的姓名、联系方式等报送履行个人信息保护职责的部门。"
+        }
+      ]
+    },
+    {
+      "id": "dpo",
+      "label": "个人信息保护负责人",
+      "label_basis": "verbatim",
+      "recognition": "被指定监督个人信息处理活动及保护措施",
+      "evidence": [
+        {
+          "node_id": "pipl_2021.art52.p1",
+          "quote": "处理个人信息达到国家网信部门规定数量的个人信息处理者应当指定个人信息保护负责人，负责对个人信息处理活动以及采取的保护措施等进行监督。"
+        }
+      ]
+    },
+    {
+      "id": "ciio",
+      "label": "关键信息基础设施运营者",
+      "label_basis": "verbatim",
+      "recognition": "有事实证明具备该运营者身份",
+      "evidence": [
+        {
+          "node_id": "pipl_2021.art40.p1",
+          "quote": "关键信息基础设施运营者和处理个人信息达到国家网信部门规定数量的个人信息处理者，应当将在中华人民共和国境内收集和产生的个人信息存储在境内。确需向境外提供的，应当通过国家网信部门组织的安全评估；法律、行政法规和国家网信部门规定可以不进行安全评估的，从其规定。"
+        }
+      ]
+    },
+    {
+      "id": "threshold_handler",
+      "label": "达到规定数量的个人信息处理者",
+      "label_basis": "normalized",
+      "recognition": "处理数量达到本条所指国家网信部门规定的数量，须有适用阈值与数量依据",
+      "evidence": [
+        {
+          "node_id": "pipl_2021.art40.p1",
+          "quote": "关键信息基础设施运营者和处理个人信息达到国家网信部门规定数量的个人信息处理者，应当将在中华人民共和国境内收集和产生的个人信息存储在境内。确需向境外提供的，应当通过国家网信部门组织的安全评估；法律、行政法规和国家网信部门规定可以不进行安全评估的，从其规定。"
+        }
+      ]
+    },
+    {
+      "id": "state_organ",
+      "label": "国家机关",
+      "label_basis": "verbatim",
+      "recognition": "该实体具有国家机关身份",
+      "evidence": [
+        {
+          "node_id": "pipl_2021.art33.p1",
+          "quote": "国家机关处理个人信息的活动，适用本法；本节有特别规定的，适用本节规定。"
+        }
+      ]
+    },
+    {
+      "id": "authorized_org",
+      "label": "获授权管理公共事务的组织",
+      "label_basis": "normalized",
+      "recognition": "法律、法规授权管理公共事务，且本次为履行法定职责处理信息",
+      "evidence": [
+        {
+          "node_id": "pipl_2021.art37.p1",
+          "quote": "法律、法规授权的具有管理公共事务职能的组织为履行法定职责处理个人信息，适用本法关于国家机关处理个人信息的规定。"
+        }
+      ]
+    },
+    {
+      "id": "regulator",
+      "label": "履行个人信息保护职责的部门",
+      "label_basis": "verbatim",
+      "recognition": "依第60条前两款及职责分工履行保护职责",
+      "evidence": [
+        {
+          "node_id": "pipl_2021.art60.p3",
+          "quote": "前两款规定的部门统称为履行个人信息保护职责的部门。"
+        }
+      ]
+    },
+    {
+      "id": "cac",
+      "label": "国家网信部门",
+      "label_basis": "verbatim",
+      "recognition": "有证据识别为国家网信部门",
+      "evidence": [
+        {
+          "node_id": "pipl_2021.art60.p1",
+          "quote": "国家网信部门负责统筹协调个人信息保护工作和相关监督管理工作。国务院有关部门依照本法和有关法律、行政法规的规定，在各自职责范围内负责个人信息保护和监督管理工作。"
+        }
+      ]
+    },
+    {
+      "id": "domestic_authority",
+      "label": "中华人民共和国主管机关",
+      "label_basis": "verbatim",
+      "recognition": "本次负责处理外国司法或执法机构的提供请求",
+      "evidence": [
+        {
+          "node_id": "pipl_2021.art41.p1",
+          "quote": "中华人民共和国主管机关根据有关法律和中华人民共和国缔结或者参加的国际条约、协定，或者按照平等互惠原则，处理外国司法或者执法机构关于提供存储于境内个人信息的请求。非经中华人民共和国主管机关批准，个人信息处理者不得向外国司法或者执法机构提供存储于中华人民共和国境内的个人信息。"
+        }
+      ]
+    },
+    {
+      "id": "child",
+      "label": "不满十四周岁未成年人",
+      "label_basis": "verbatim",
+      "recognition": "信息属于该未成年人且活动发生时未满十四周岁",
+      "evidence": [
+        {
+          "node_id": "pipl_2021.art31.p1",
+          "quote": "个人信息处理者处理不满十四周岁未成年人个人信息的，应当取得未成年人的父母或者其他监护人的同意。"
+        }
+      ]
+    },
+    {
+      "id": "guardian",
+      "label": "未成年人的父母或者其他监护人",
+      "label_basis": "verbatim",
+      "recognition": "与该儿童之间有父母或其他监护关系",
+      "evidence": [
+        {
+          "node_id": "pipl_2021.art31.p1",
+          "quote": "个人信息处理者处理不满十四周岁未成年人个人信息的，应当取得未成年人的父母或者其他监护人的同意。"
+        }
+      ]
+    },
+    {
+      "id": "relative",
+      "label": "死者近亲属",
+      "label_basis": "normalized",
+      "recognition": "有近亲属关系；行权目的和死者生前安排另行核验",
+      "evidence": [
+        {
+          "node_id": "pipl_2021.art49.p1",
+          "quote": "自然人死亡的，其近亲属为了自身的合法、正当利益，可以对死者的相关个人信息行使本章规定的查阅、复制、更正、删除等权利；死者生前另有安排的除外。"
+        }
+      ]
+    },
+    {
+      "id": "deceased",
+      "label": "死者",
+      "label_basis": "verbatim",
+      "recognition": "所请求的信息与该已死亡的自然人有关",
+      "evidence": [
+        {
+          "node_id": "pipl_2021.art49.p1",
+          "quote": "自然人死亡的，其近亲属为了自身的合法、正当利益，可以对死者的相关个人信息行使本章规定的查阅、复制、更正、删除等权利；死者生前另有安排的除外。"
+        }
+      ]
+    },
+    {
+      "id": "platform",
+      "label": "第58条平台处理者",
+      "label_basis": "normalized",
+      "recognition": "同时提供重要互联网平台服务、用户数量巨大、业务类型复杂",
+      "evidence": [
+        {
+          "node_id": "pipl_2021.art58.p1",
+          "quote": "提供重要互联网平台服务、用户数量巨大、业务类型复杂的个人信息处理者，应当履行下列义务："
+        }
+      ]
+    },
+    {
+      "id": "merchant",
+      "label": "平台内产品或者服务提供者",
+      "label_basis": "verbatim",
+      "recognition": "在该平台内提供产品或服务",
+      "evidence": [
+        {
+          "node_id": "pipl_2021.art58.p1.item2",
+          "quote": "遵循公开、公平、公正的原则，制定平台规则，明确平台内产品或者服务提供者处理个人信息的规范和保护个人信息的义务；"
+        }
+      ]
+    },
+    {
+      "id": "oversight_body",
+      "label": "平台独立监督机构",
+      "label_basis": "normalized",
+      "recognition": "平台设立、主要由外部成员组成并监督保护情况",
+      "evidence": [
+        {
+          "node_id": "pipl_2021.art58.p1.item1",
+          "quote": "按照国家规定建立健全个人信息保护合规制度体系，成立主要由外部成员组成的独立机构对个人信息保护情况进行监督；"
+        }
+      ]
+    },
+    {
+      "id": "certifier",
+      "label": "个人信息保护认证机构",
+      "label_basis": "normalized",
+      "recognition": "在该活动中提供个人信息保护认证",
+      "evidence": [
+        {
+          "node_id": "pipl_2021.art38.p1.item2",
+          "quote": "按照国家网信部门的规定经专业机构进行个人信息保护认证；"
+        }
+      ]
+    },
+    {
+      "id": "auditor",
+      "label": "合规审计专业机构",
+      "label_basis": "normalized",
+      "recognition": "受托对处理活动进行合规审计",
+      "evidence": [
+        {
+          "node_id": "pipl_2021.art64.p1",
+          "quote": "履行个人信息保护职责的部门在履行职责中，发现个人信息处理活动存在较大风险或者发生个人信息安全事件的，可以按照规定的权限和程序对该个人信息处理者的法定代表人或者主要负责人进行约谈，或者要求个人信息处理者委托专业机构对其个人信息处理活动进行合规审计。个人信息处理者应当按照要求采取措施，进行整改，消除隐患。"
+        }
+      ]
+    },
+    {
+      "id": "complainant",
+      "label": "投诉、举报人",
+      "label_basis": "verbatim",
+      "recognition": "就违法处理活动向履职部门投诉或举报",
+      "evidence": [
+        {
+          "node_id": "pipl_2021.art65.p1",
+          "quote": "任何组织、个人有权对违法个人信息处理活动向履行个人信息保护职责的部门进行投诉、举报。收到投诉、举报的部门应当依法及时处理，并将处理结果告知投诉、举报人。"
+        }
+      ]
+    },
+    {
+      "id": "household_actor",
+      "label": "因个人或者家庭事务处理信息的自然人",
+      "label_basis": "normalized",
+      "recognition": "自然人为个人或家庭事务处理信息；该事实影响适用范围",
+      "evidence": [
+        {
+          "node_id": "pipl_2021.art72.p1",
+          "quote": "自然人因个人或者家庭事务处理个人信息的，不适用本法。"
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "source": "joint",
+      "type": "is_a",
+      "target": "handler",
+      "evidence": [
+        {
+          "node_id": "pipl_2021.art20.p1",
+          "quote": "两个以上的个人信息处理者共同决定个人信息的处理目的和处理方式的，应当约定各自的权利和义务。但是，该约定不影响个人向其中任何一个个人信息处理者要求行使本法规定的权利。"
+        }
+      ]
+    },
+    {
+      "source": "principal",
+      "type": "is_a",
+      "target": "handler",
+      "evidence": [
+        {
+          "node_id": "pipl_2021.art21.p1",
+          "quote": "个人信息处理者委托处理个人信息的，应当与受托人约定委托处理的目的、期限、处理方式、个人信息的种类、保护措施以及双方的权利和义务等，并对受托人的个人信息处理活动进行监督。"
+        }
+      ]
+    },
+    {
+      "source": "predecessor",
+      "type": "is_a",
+      "target": "handler",
+      "evidence": [
+        {
+          "node_id": "pipl_2021.art22.p1",
+          "quote": "个人信息处理者因合并、分立、解散、被宣告破产等原因需要转移个人信息的，应当向个人告知接收方的名称或者姓名和联系方式。接收方应当继续履行个人信息处理者的义务。接收方变更原先的处理目的、处理方式的，应当依照本法规定重新取得个人同意。"
+        }
+      ]
+    },
+    {
+      "source": "other_handler",
+      "type": "is_a",
+      "target": "handler",
+      "evidence": [
+        {
+          "node_id": "pipl_2021.art23.p1",
+          "quote": "个人信息处理者向其他个人信息处理者提供其处理的个人信息的，应当向个人告知接收方的名称或者姓名、联系方式、处理目的、处理方式和个人信息的种类，并取得个人的单独同意。接收方应当在上述处理目的、处理方式和个人信息的种类等范围内处理个人信息。接收方变更原先的处理目的、处理方式的，应当依照本法规定重新取得个人同意。"
+        }
+      ]
+    },
+    {
+      "source": "designated",
+      "type": "is_a",
+      "target": "handler",
+      "evidence": [
+        {
+          "node_id": "pipl_2021.art45.p3",
+          "quote": "个人请求将个人信息转移至其指定的个人信息处理者，符合国家网信部门规定条件的，个人信息处理者应当提供转移的途径。"
+        }
+      ]
+    },
+    {
+      "source": "overseas_handler",
+      "type": "is_a",
+      "target": "handler",
+      "evidence": [
+        {
+          "node_id": "pipl_2021.art53.p1",
+          "quote": "本法第三条第二款规定的中华人民共和国境外的个人信息处理者，应当在中华人民共和国境内设立专门机构或者指定代表，负责处理个人信息保护相关事务，并将有关机构的名称或者代表的姓名、联系方式等报送履行个人信息保护职责的部门。"
+        }
+      ]
+    },
+    {
+      "source": "threshold_handler",
+      "type": "is_a",
+      "target": "handler",
+      "evidence": [
+        {
+          "node_id": "pipl_2021.art40.p1",
+          "quote": "关键信息基础设施运营者和处理个人信息达到国家网信部门规定数量的个人信息处理者，应当将在中华人民共和国境内收集和产生的个人信息存储在境内。确需向境外提供的，应当通过国家网信部门组织的安全评估；法律、行政法规和国家网信部门规定可以不进行安全评估的，从其规定。"
+        }
+      ]
+    },
+    {
+      "source": "platform",
+      "type": "is_a",
+      "target": "handler",
+      "evidence": [
+        {
+          "node_id": "pipl_2021.art58.p1",
+          "quote": "提供重要互联网平台服务、用户数量巨大、业务类型复杂的个人信息处理者，应当履行下列义务："
+        }
+      ]
+    },
+    {
+      "source": "child",
+      "type": "is_a",
+      "target": "subject",
+      "evidence": [
+        {
+          "node_id": "pipl_2021.art31.p1",
+          "quote": "个人信息处理者处理不满十四周岁未成年人个人信息的，应当取得未成年人的父母或者其他监护人的同意。"
+        }
+      ]
+    },
+    {
+      "source": "cac",
+      "type": "is_a",
+      "target": "regulator",
+      "evidence": [
+        {
+          "node_id": "pipl_2021.art60.p3",
+          "quote": "前两款规定的部门统称为履行个人信息保护职责的部门。"
+        }
+      ]
+    },
+    {
+      "source": "joint",
+      "type": "decides_with",
+      "target": "joint",
+      "evidence": [
+        {
+          "node_id": "pipl_2021.art20.p1",
+          "quote": "两个以上的个人信息处理者共同决定个人信息的处理目的和处理方式的，应当约定各自的权利和义务。但是，该约定不影响个人向其中任何一个个人信息处理者要求行使本法规定的权利。"
+        }
+      ]
+    },
+    {
+      "source": "principal",
+      "type": "entrusts",
+      "target": "entrusted",
+      "evidence": [
+        {
+          "node_id": "pipl_2021.art21.p1",
+          "quote": "个人信息处理者委托处理个人信息的，应当与受托人约定委托处理的目的、期限、处理方式、个人信息的种类、保护措施以及双方的权利和义务等，并对受托人的个人信息处理活动进行监督。"
+        }
+      ]
+    },
+    {
+      "source": "entrusted",
+      "type": "subentrusts",
+      "target": "subentrusted",
+      "evidence": [
+        {
+          "node_id": "pipl_2021.art21.p3",
+          "quote": "未经个人信息处理者同意，受托人不得转委托他人处理个人信息。"
+        }
+      ]
+    },
+    {
+      "source": "predecessor",
+      "type": "transfers_to",
+      "target": "successor",
+      "evidence": [
+        {
+          "node_id": "pipl_2021.art22.p1",
+          "quote": "个人信息处理者因合并、分立、解散、被宣告破产等原因需要转移个人信息的，应当向个人告知接收方的名称或者姓名和联系方式。接收方应当继续履行个人信息处理者的义务。接收方变更原先的处理目的、处理方式的，应当依照本法规定重新取得个人同意。"
+        }
+      ]
+    },
+    {
+      "source": "handler",
+      "type": "provides_to",
+      "target": "other_handler",
+      "evidence": [
+        {
+          "node_id": "pipl_2021.art23.p1",
+          "quote": "个人信息处理者向其他个人信息处理者提供其处理的个人信息的，应当向个人告知接收方的名称或者姓名、联系方式、处理目的、处理方式和个人信息的种类，并取得个人的单独同意。接收方应当在上述处理目的、处理方式和个人信息的种类等范围内处理个人信息。接收方变更原先的处理目的、处理方式的，应当依照本法规定重新取得个人同意。"
+        }
+      ]
+    },
+    {
+      "source": "handler",
+      "type": "discloses_to",
+      "target": "public",
+      "evidence": [
+        {
+          "node_id": "pipl_2021.art25.p1",
+          "quote": "个人信息处理者不得公开其处理的个人信息，取得个人单独同意的除外。"
+        }
+      ]
+    },
+    {
+      "source": "handler",
+      "type": "provides_to",
+      "target": "overseas_recipient",
+      "evidence": [
+        {
+          "node_id": "pipl_2021.art39.p1",
+          "quote": "个人信息处理者向中华人民共和国境外提供个人信息的，应当向个人告知境外接收方的名称或者姓名、联系方式、处理目的、处理方式、个人信息的种类以及个人向境外接收方行使本法规定权利的方式和程序等事项，并取得个人的单独同意。"
+        }
+      ]
+    },
+    {
+      "source": "guardian",
+      "type": "acts_for",
+      "target": "child",
+      "evidence": [
+        {
+          "node_id": "pipl_2021.art31.p1",
+          "quote": "个人信息处理者处理不满十四周岁未成年人个人信息的，应当取得未成年人的父母或者其他监护人的同意。"
+        }
+      ]
+    },
+    {
+      "source": "relative",
+      "type": "exercises_rights_concerning",
+      "target": "deceased",
+      "evidence": [
+        {
+          "node_id": "pipl_2021.art49.p1",
+          "quote": "自然人死亡的，其近亲属为了自身的合法、正当利益，可以对死者的相关个人信息行使本章规定的查阅、复制、更正、删除等权利；死者生前另有安排的除外。"
+        }
+      ]
+    },
+    {
+      "source": "authorized_org",
+      "type": "applies_state_organ_rules",
+      "target": "state_organ",
+      "evidence": [
+        {
+          "node_id": "pipl_2021.art37.p1",
+          "quote": "法律、法规授权的具有管理公共事务职能的组织为履行法定职责处理个人信息，适用本法关于国家机关处理个人信息的规定。"
+        }
+      ]
+    },
+    {
+      "source": "foreign_authority",
+      "type": "requests_via",
+      "target": "domestic_authority",
+      "evidence": [
+        {
+          "node_id": "pipl_2021.art41.p1",
+          "quote": "中华人民共和国主管机关根据有关法律和中华人民共和国缔结或者参加的国际条约、协定，或者按照平等互惠原则，处理外国司法或者执法机构关于提供存储于境内个人信息的请求。非经中华人民共和国主管机关批准，个人信息处理者不得向外国司法或者执法机构提供存储于中华人民共和国境内的个人信息。"
+        }
+      ]
+    },
+    {
+      "source": "handler",
+      "type": "designates",
+      "target": "dpo",
+      "evidence": [
+        {
+          "node_id": "pipl_2021.art52.p1",
+          "quote": "处理个人信息达到国家网信部门规定数量的个人信息处理者应当指定个人信息保护负责人，负责对个人信息处理活动以及采取的保护措施等进行监督。"
+        }
+      ]
+    },
+    {
+      "source": "overseas_handler",
+      "type": "designates",
+      "target": "representative",
+      "evidence": [
+        {
+          "node_id": "pipl_2021.art53.p1",
+          "quote": "本法第三条第二款规定的中华人民共和国境外的个人信息处理者，应当在中华人民共和国境内设立专门机构或者指定代表，负责处理个人信息保护相关事务，并将有关机构的名称或者代表的姓名、联系方式等报送履行个人信息保护职责的部门。"
+        }
+      ]
+    },
+    {
+      "source": "overseas_handler",
+      "type": "establishes",
+      "target": "office",
+      "evidence": [
+        {
+          "node_id": "pipl_2021.art53.p1",
+          "quote": "本法第三条第二款规定的中华人民共和国境外的个人信息处理者，应当在中华人民共和国境内设立专门机构或者指定代表，负责处理个人信息保护相关事务，并将有关机构的名称或者代表的姓名、联系方式等报送履行个人信息保护职责的部门。"
+        }
+      ]
+    },
+    {
+      "source": "platform",
+      "type": "establishes",
+      "target": "oversight_body",
+      "evidence": [
+        {
+          "node_id": "pipl_2021.art58.p1.item1",
+          "quote": "按照国家规定建立健全个人信息保护合规制度体系，成立主要由外部成员组成的独立机构对个人信息保护情况进行监督；"
+        }
+      ]
+    },
+    {
+      "source": "platform",
+      "type": "sets_rules_for",
+      "target": "merchant",
+      "evidence": [
+        {
+          "node_id": "pipl_2021.art58.p1.item2",
+          "quote": "遵循公开、公平、公正的原则，制定平台规则，明确平台内产品或者服务提供者处理个人信息的规范和保护个人信息的义务；"
+        }
+      ]
+    },
+    {
+      "source": "handler",
+      "type": "reports_contact_to",
+      "target": "regulator",
+      "evidence": [
+        {
+          "node_id": "pipl_2021.art52.p2",
+          "quote": "个人信息处理者应当公开个人信息保护负责人的联系方式，并将个人信息保护负责人的姓名、联系方式等报送履行个人信息保护职责的部门。"
+        }
+      ]
+    },
+    {
+      "source": "subject",
+      "type": "designates",
+      "target": "designated",
+      "evidence": [
+        {
+          "node_id": "pipl_2021.art45.p3",
+          "quote": "个人请求将个人信息转移至其指定的个人信息处理者，符合国家网信部门规定条件的，个人信息处理者应当提供转移的途径。"
+        }
+      ]
+    },
+    {
+      "source": "complainant",
+      "type": "complains_to",
+      "target": "regulator",
+      "evidence": [
+        {
+          "node_id": "pipl_2021.art65.p1",
+          "quote": "任何组织、个人有权对违法个人信息处理活动向履行个人信息保护职责的部门进行投诉、举报。收到投诉、举报的部门应当依法及时处理，并将处理结果告知投诉、举报人。"
+        }
+      ]
+    },
+    {
+      "source": "handler",
+      "type": "engages",
+      "target": "auditor",
+      "evidence": [
+        {
+          "node_id": "pipl_2021.art64.p1",
+          "quote": "履行个人信息保护职责的部门在履行职责中，发现个人信息处理活动存在较大风险或者发生个人信息安全事件的，可以按照规定的权限和程序对该个人信息处理者的法定代表人或者主要负责人进行约谈，或者要求个人信息处理者委托专业机构对其个人信息处理活动进行合规审计。个人信息处理者应当按照要求采取措施，进行整改，消除隐患。"
+        }
+      ]
+    }
+  ],
+  "tree_bindings": [
+    {
+      "unit_id": "pipl_2021.art6.p2.u1",
+      "flow_index": 0,
+      "slots": {
+        "sender_role": {
+          "tree_value": null,
+          "role_ids": [],
+          "match": "unspecified",
+          "tree_basis": "not_specified_in_this_provision"
+        },
+        "receiver_role": {
+          "tree_value": "个人信息处理者",
+          "role_ids": [
+            "handler"
+          ],
+          "match": "one",
+          "tree_basis": "normalized_role_from_context"
+        },
+        "subject_role": {
+          "tree_value": "个人信息所属自然人",
+          "role_ids": [
+            "subject"
+          ],
+          "match": "one",
+          "tree_basis": "normalized_role_from_context"
+        }
+      }
+    },
+    {
+      "unit_id": "pipl_2021.art10.p1.u1",
+      "flow_index": 0,
+      "slots": {
+        "sender_role": {
+          "tree_value": "任何组织、个人",
+          "role_ids": [
+            "actor"
+          ],
+          "match": "one",
+          "tree_basis": "text_or_parent_context"
+        },
+        "receiver_role": {
+          "tree_value": null,
+          "role_ids": [],
+          "match": "unspecified",
+          "tree_basis": "not_specified_in_this_provision"
+        },
+        "subject_role": {
+          "tree_value": "他人个人信息所属自然人",
+          "role_ids": [
+            "subject"
+          ],
+          "match": "one",
+          "tree_basis": "normalized_role_from_context"
+        }
+      }
+    },
+    {
+      "unit_id": "pipl_2021.art21.p2.u3",
+      "flow_index": 0,
+      "slots": {
+        "sender_role": {
+          "tree_value": "受托人",
+          "role_ids": [
+            "entrusted"
+          ],
+          "match": "one",
+          "tree_basis": "text_or_parent_context"
+        },
+        "receiver_role": {
+          "tree_value": "个人信息处理者",
+          "role_ids": [
+            "handler"
+          ],
+          "match": "one",
+          "tree_basis": "text_or_parent_context"
+        },
+        "subject_role": {
+          "tree_value": "所处理个人信息所属自然人",
+          "role_ids": [
+            "subject"
+          ],
+          "match": "one",
+          "tree_basis": "normalized_role_from_context"
+        }
+      }
+    },
+    {
+      "unit_id": "pipl_2021.art22.p1.u1",
+      "flow_index": 0,
+      "slots": {
+        "sender_role": {
+          "tree_value": "原个人信息处理者",
+          "role_ids": [
+            "predecessor"
+          ],
+          "match": "one",
+          "tree_basis": "normalized_role_from_context"
+        },
+        "receiver_role": {
+          "tree_value": "接收方",
+          "role_ids": [
+            "successor"
+          ],
+          "match": "one",
+          "tree_basis": "text_or_parent_context"
+        },
+        "subject_role": {
+          "tree_value": "个人信息所属个人",
+          "role_ids": [
+            "subject"
+          ],
+          "match": "one",
+          "tree_basis": "normalized_role_from_context"
+        }
+      }
+    },
+    {
+      "unit_id": "pipl_2021.art22.p1.u2",
+      "flow_index": 0,
+      "slots": {
+        "sender_role": {
+          "tree_value": "原个人信息处理者",
+          "role_ids": [
+            "predecessor"
+          ],
+          "match": "one",
+          "tree_basis": "normalized_role_from_context"
+        },
+        "receiver_role": {
+          "tree_value": "接收方",
+          "role_ids": [
+            "successor"
+          ],
+          "match": "one",
+          "tree_basis": "text_or_parent_context"
+        },
+        "subject_role": {
+          "tree_value": "个人信息所属个人",
+          "role_ids": [
+            "subject"
+          ],
+          "match": "one",
+          "tree_basis": "normalized_role_from_context"
+        }
+      }
+    },
+    {
+      "unit_id": "pipl_2021.art22.p1.u3",
+      "flow_index": 0,
+      "slots": {
+        "sender_role": {
+          "tree_value": "原个人信息处理者",
+          "role_ids": [
+            "predecessor"
+          ],
+          "match": "one",
+          "tree_basis": "normalized_role_from_context"
+        },
+        "receiver_role": {
+          "tree_value": "接收方",
+          "role_ids": [
+            "successor"
+          ],
+          "match": "one",
+          "tree_basis": "text_or_parent_context"
+        },
+        "subject_role": {
+          "tree_value": "个人信息所属个人",
+          "role_ids": [
+            "subject"
+          ],
+          "match": "one",
+          "tree_basis": "normalized_role_from_context"
+        }
+      }
+    },
+    {
+      "unit_id": "pipl_2021.art23.p1.u1",
+      "flow_index": 0,
+      "slots": {
+        "sender_role": {
+          "tree_value": "个人信息处理者",
+          "role_ids": [
+            "handler"
+          ],
+          "match": "one",
+          "tree_basis": "text_or_parent_context"
+        },
+        "receiver_role": {
+          "tree_value": "其他个人信息处理者",
+          "role_ids": [
+            "other_handler"
+          ],
+          "match": "one",
+          "tree_basis": "text_or_parent_context"
+        },
+        "subject_role": {
+          "tree_value": "个人信息所属个人",
+          "role_ids": [
+            "subject"
+          ],
+          "match": "one",
+          "tree_basis": "normalized_role_from_context"
+        }
+      }
+    },
+    {
+      "unit_id": "pipl_2021.art23.p1.u2",
+      "flow_index": 0,
+      "slots": {
+        "sender_role": {
+          "tree_value": "个人信息处理者",
+          "role_ids": [
+            "handler"
+          ],
+          "match": "one",
+          "tree_basis": "text_or_parent_context"
+        },
+        "receiver_role": {
+          "tree_value": "其他个人信息处理者",
+          "role_ids": [
+            "other_handler"
+          ],
+          "match": "one",
+          "tree_basis": "text_or_parent_context"
+        },
+        "subject_role": {
+          "tree_value": "个人信息所属个人",
+          "role_ids": [
+            "subject"
+          ],
+          "match": "one",
+          "tree_basis": "normalized_role_from_context"
+        }
+      }
+    },
+    {
+      "unit_id": "pipl_2021.art23.p1.u3",
+      "flow_index": 0,
+      "slots": {
+        "sender_role": {
+          "tree_value": "个人信息处理者",
+          "role_ids": [
+            "handler"
+          ],
+          "match": "one",
+          "tree_basis": "text_or_parent_context"
+        },
+        "receiver_role": {
+          "tree_value": "其他个人信息处理者",
+          "role_ids": [
+            "other_handler"
+          ],
+          "match": "one",
+          "tree_basis": "text_or_parent_context"
+        },
+        "subject_role": {
+          "tree_value": "个人信息所属个人",
+          "role_ids": [
+            "subject"
+          ],
+          "match": "one",
+          "tree_basis": "normalized_role_from_context"
+        }
+      }
+    },
+    {
+      "unit_id": "pipl_2021.art23.p1.u4",
+      "flow_index": 0,
+      "slots": {
+        "sender_role": {
+          "tree_value": "个人信息处理者",
+          "role_ids": [
+            "handler"
+          ],
+          "match": "one",
+          "tree_basis": "text_or_parent_context"
+        },
+        "receiver_role": {
+          "tree_value": "其他个人信息处理者",
+          "role_ids": [
+            "other_handler"
+          ],
+          "match": "one",
+          "tree_basis": "text_or_parent_context"
+        },
+        "subject_role": {
+          "tree_value": "个人信息所属个人",
+          "role_ids": [
+            "subject"
+          ],
+          "match": "one",
+          "tree_basis": "normalized_role_from_context"
+        }
+      }
+    },
+    {
+      "unit_id": "pipl_2021.art25.p1.u1",
+      "flow_index": 0,
+      "slots": {
+        "sender_role": {
+          "tree_value": "个人信息处理者",
+          "role_ids": [
+            "handler"
+          ],
+          "match": "one",
+          "tree_basis": "text_or_parent_context"
+        },
+        "receiver_role": {
+          "tree_value": "公众（由‘公开’推定）",
+          "role_ids": [
+            "public"
+          ],
+          "match": "one",
+          "tree_basis": "conservative_inference"
+        },
+        "subject_role": {
+          "tree_value": "个人信息所属个人",
+          "role_ids": [
+            "subject"
+          ],
+          "match": "one",
+          "tree_basis": "normalized_role_from_context"
+        }
+      }
+    },
+    {
+      "unit_id": "pipl_2021.art36.p1.u2",
+      "flow_index": 0,
+      "slots": {
+        "sender_role": {
+          "tree_value": "国家机关",
+          "role_ids": [
+            "state_organ"
+          ],
+          "match": "one",
+          "tree_basis": "text_or_parent_context"
+        },
+        "receiver_role": {
+          "tree_value": "境外接收方（未特指）",
+          "role_ids": [
+            "overseas_recipient"
+          ],
+          "match": "one",
+          "tree_basis": "conservative_inference"
+        },
+        "subject_role": {
+          "tree_value": "个人信息所属个人",
+          "role_ids": [
+            "subject"
+          ],
+          "match": "one",
+          "tree_basis": "normalized_role_from_context"
+        }
+      }
+    },
+    {
+      "unit_id": "pipl_2021.art38.p1.item1.u1",
+      "flow_index": 0,
+      "slots": {
+        "sender_role": {
+          "tree_value": "个人信息处理者",
+          "role_ids": [
+            "handler"
+          ],
+          "match": "one",
+          "tree_basis": "text_or_parent_context"
+        },
+        "receiver_role": {
+          "tree_value": "境外接收方（未特指）",
+          "role_ids": [
+            "overseas_recipient"
+          ],
+          "match": "one",
+          "tree_basis": "conservative_inference"
+        },
+        "subject_role": {
+          "tree_value": "个人信息所属个人",
+          "role_ids": [
+            "subject"
+          ],
+          "match": "one",
+          "tree_basis": "normalized_role_from_context"
+        }
+      }
+    },
+    {
+      "unit_id": "pipl_2021.art38.p1.item2.u1",
+      "flow_index": 0,
+      "slots": {
+        "sender_role": {
+          "tree_value": "个人信息处理者",
+          "role_ids": [
+            "handler"
+          ],
+          "match": "one",
+          "tree_basis": "text_or_parent_context"
+        },
+        "receiver_role": {
+          "tree_value": "境外接收方（未特指）",
+          "role_ids": [
+            "overseas_recipient"
+          ],
+          "match": "one",
+          "tree_basis": "conservative_inference"
+        },
+        "subject_role": {
+          "tree_value": "个人信息所属个人",
+          "role_ids": [
+            "subject"
+          ],
+          "match": "one",
+          "tree_basis": "normalized_role_from_context"
+        }
+      }
+    },
+    {
+      "unit_id": "pipl_2021.art38.p1.item3.u1",
+      "flow_index": 0,
+      "slots": {
+        "sender_role": {
+          "tree_value": "个人信息处理者",
+          "role_ids": [
+            "handler"
+          ],
+          "match": "one",
+          "tree_basis": "text_or_parent_context"
+        },
+        "receiver_role": {
+          "tree_value": "境外接收方",
+          "role_ids": [
+            "overseas_recipient"
+          ],
+          "match": "one",
+          "tree_basis": "text_or_parent_context"
+        },
+        "subject_role": {
+          "tree_value": "个人信息所属个人",
+          "role_ids": [
+            "subject"
+          ],
+          "match": "one",
+          "tree_basis": "normalized_role_from_context"
+        }
+      }
+    },
+    {
+      "unit_id": "pipl_2021.art38.p1.item4.u1",
+      "flow_index": 0,
+      "slots": {
+        "sender_role": {
+          "tree_value": "个人信息处理者",
+          "role_ids": [
+            "handler"
+          ],
+          "match": "one",
+          "tree_basis": "text_or_parent_context"
+        },
+        "receiver_role": {
+          "tree_value": "境外接收方（未特指）",
+          "role_ids": [
+            "overseas_recipient"
+          ],
+          "match": "one",
+          "tree_basis": "conservative_inference"
+        },
+        "subject_role": {
+          "tree_value": "个人信息所属个人",
+          "role_ids": [
+            "subject"
+          ],
+          "match": "one",
+          "tree_basis": "normalized_role_from_context"
+        }
+      }
+    },
+    {
+      "unit_id": "pipl_2021.art38.p2.u1",
+      "flow_index": 0,
+      "slots": {
+        "sender_role": {
+          "tree_value": "个人信息处理者",
+          "role_ids": [
+            "handler"
+          ],
+          "match": "one",
+          "tree_basis": "normalized_role_from_context"
+        },
+        "receiver_role": {
+          "tree_value": "境外接收方（未特指）",
+          "role_ids": [
+            "overseas_recipient"
+          ],
+          "match": "one",
+          "tree_basis": "conservative_inference"
+        },
+        "subject_role": {
+          "tree_value": "个人信息所属个人",
+          "role_ids": [
+            "subject"
+          ],
+          "match": "one",
+          "tree_basis": "normalized_role_from_context"
+        }
+      }
+    },
+    {
+      "unit_id": "pipl_2021.art38.p3.u1",
+      "flow_index": 0,
+      "slots": {
+        "sender_role": {
+          "tree_value": "个人信息处理者",
+          "role_ids": [
+            "handler"
+          ],
+          "match": "one",
+          "tree_basis": "text_or_parent_context"
+        },
+        "receiver_role": {
+          "tree_value": "境外接收方",
+          "role_ids": [
+            "overseas_recipient"
+          ],
+          "match": "one",
+          "tree_basis": "text_or_parent_context"
+        },
+        "subject_role": {
+          "tree_value": "个人信息所属个人",
+          "role_ids": [
+            "subject"
+          ],
+          "match": "one",
+          "tree_basis": "normalized_role_from_context"
+        }
+      }
+    },
+    {
+      "unit_id": "pipl_2021.art39.p1.u1",
+      "flow_index": 0,
+      "slots": {
+        "sender_role": {
+          "tree_value": "个人信息处理者",
+          "role_ids": [
+            "handler"
+          ],
+          "match": "one",
+          "tree_basis": "text_or_parent_context"
+        },
+        "receiver_role": {
+          "tree_value": "境外接收方",
+          "role_ids": [
+            "overseas_recipient"
+          ],
+          "match": "one",
+          "tree_basis": "text_or_parent_context"
+        },
+        "subject_role": {
+          "tree_value": "个人信息所属个人",
+          "role_ids": [
+            "subject"
+          ],
+          "match": "one",
+          "tree_basis": "normalized_role_from_context"
+        }
+      }
+    },
+    {
+      "unit_id": "pipl_2021.art40.p1.u2",
+      "flow_index": 0,
+      "slots": {
+        "sender_role": {
+          "tree_value": "关键信息基础设施运营者或达到规定数量的个人信息处理者",
+          "role_ids": [
+            "ciio",
+            "threshold_handler"
+          ],
+          "match": "any_of",
+          "tree_basis": "normalized_role_from_context"
+        },
+        "receiver_role": {
+          "tree_value": "境外接收方（未特指）",
+          "role_ids": [
+            "overseas_recipient"
+          ],
+          "match": "one",
+          "tree_basis": "conservative_inference"
+        },
+        "subject_role": {
+          "tree_value": "个人信息所属个人",
+          "role_ids": [
+            "subject"
+          ],
+          "match": "one",
+          "tree_basis": "normalized_role_from_context"
+        }
+      }
+    },
+    {
+      "unit_id": "pipl_2021.art41.p1.u2",
+      "flow_index": 0,
+      "slots": {
+        "sender_role": {
+          "tree_value": "个人信息处理者",
+          "role_ids": [
+            "handler"
+          ],
+          "match": "one",
+          "tree_basis": "text_or_parent_context"
+        },
+        "receiver_role": {
+          "tree_value": "外国司法或者执法机构",
+          "role_ids": [
+            "foreign_authority"
+          ],
+          "match": "one",
+          "tree_basis": "text_or_parent_context"
+        },
+        "subject_role": {
+          "tree_value": "个人信息所属个人",
+          "role_ids": [
+            "subject"
+          ],
+          "match": "one",
+          "tree_basis": "normalized_role_from_context"
+        }
+      }
+    },
+    {
+      "unit_id": "pipl_2021.art42.p1.u1",
+      "flow_index": 0,
+      "slots": {
+        "sender_role": {
+          "tree_value": null,
+          "role_ids": [],
+          "match": "unspecified",
+          "tree_basis": "not_specified_in_this_provision"
+        },
+        "receiver_role": {
+          "tree_value": "被列入限制或禁止个人信息提供清单的境外组织、个人",
+          "role_ids": [
+            "listed_recipient"
+          ],
+          "match": "one",
+          "tree_basis": "normalized_role_from_context"
+        },
+        "subject_role": {
+          "tree_value": "个人信息所属自然人",
+          "role_ids": [
+            "subject"
+          ],
+          "match": "one",
+          "tree_basis": "normalized_role_from_context"
+        }
+      }
+    },
+    {
+      "unit_id": "pipl_2021.art45.p2.u1",
+      "flow_index": 0,
+      "slots": {
+        "sender_role": {
+          "tree_value": "个人信息处理者",
+          "role_ids": [
+            "handler"
+          ],
+          "match": "one",
+          "tree_basis": "text_or_parent_context"
+        },
+        "receiver_role": {
+          "tree_value": "个人信息所属个人",
+          "role_ids": [
+            "subject"
+          ],
+          "match": "one",
+          "tree_basis": "normalized_role_from_context"
+        },
+        "subject_role": {
+          "tree_value": "个人信息所属个人",
+          "role_ids": [
+            "subject"
+          ],
+          "match": "one",
+          "tree_basis": "normalized_role_from_context"
+        }
+      }
+    },
+    {
+      "unit_id": "pipl_2021.art45.p3.u1",
+      "flow_index": 0,
+      "slots": {
+        "sender_role": {
+          "tree_value": "个人信息处理者",
+          "role_ids": [
+            "handler"
+          ],
+          "match": "one",
+          "tree_basis": "text_or_parent_context"
+        },
+        "receiver_role": {
+          "tree_value": "个人指定的个人信息处理者",
+          "role_ids": [
+            "designated"
+          ],
+          "match": "one",
+          "tree_basis": "normalized_role_from_context"
+        },
+        "subject_role": {
+          "tree_value": "个人信息所属个人",
+          "role_ids": [
+            "subject"
+          ],
+          "match": "one",
+          "tree_basis": "normalized_role_from_context"
+        }
+      }
+    },
+    {
+      "unit_id": "pipl_2021.art52.p2.u1",
+      "flow_index": 0,
+      "slots": {
+        "sender_role": {
+          "tree_value": "个人信息处理者",
+          "role_ids": [
+            "handler"
+          ],
+          "match": "one",
+          "tree_basis": "text_or_parent_context"
+        },
+        "receiver_role": {
+          "tree_value": "公众（由‘公开’推定）",
+          "role_ids": [
+            "public"
+          ],
+          "match": "one",
+          "tree_basis": "conservative_inference"
+        },
+        "subject_role": {
+          "tree_value": "个人信息保护负责人",
+          "role_ids": [
+            "dpo"
+          ],
+          "match": "one",
+          "tree_basis": "text_or_parent_context"
+        }
+      }
+    },
+    {
+      "unit_id": "pipl_2021.art52.p2.u1",
+      "flow_index": 1,
+      "slots": {
+        "sender_role": {
+          "tree_value": "个人信息处理者",
+          "role_ids": [
+            "handler"
+          ],
+          "match": "one",
+          "tree_basis": "text_or_parent_context"
+        },
+        "receiver_role": {
+          "tree_value": "履行个人信息保护职责的部门",
+          "role_ids": [
+            "regulator"
+          ],
+          "match": "one",
+          "tree_basis": "text_or_parent_context"
+        },
+        "subject_role": {
+          "tree_value": "个人信息保护负责人",
+          "role_ids": [
+            "dpo"
+          ],
+          "match": "one",
+          "tree_basis": "text_or_parent_context"
+        }
+      }
+    },
+    {
+      "unit_id": "pipl_2021.art53.p1.u1",
+      "flow_index": 0,
+      "slots": {
+        "sender_role": {
+          "tree_value": "境外个人信息处理者",
+          "role_ids": [
+            "overseas_handler"
+          ],
+          "match": "one",
+          "tree_basis": "normalized_role_from_context"
+        },
+        "receiver_role": {
+          "tree_value": "履行个人信息保护职责的部门",
+          "role_ids": [
+            "regulator"
+          ],
+          "match": "one",
+          "tree_basis": "text_or_parent_context"
+        },
+        "subject_role": {
+          "tree_value": "境内代表",
+          "role_ids": [
+            "representative"
+          ],
+          "match": "one",
+          "tree_basis": "normalized_role_from_context"
+        }
+      }
+    }
+  ],
+  "acceptance_examples": [
+    {
+      "scenario": "商城将地址交给合作公司。",
+      "entity": "合作公司",
+      "expected_direct_roles": [],
+      "candidate_roles": [
+        "entrusted",
+        "other_handler"
+      ],
+      "clarification": "谁决定本次处理目的和方式？"
+    },
+    {
+      "scenario": "商城委托乙公司严格按约定清洗数据，目的和方式均由商城决定。",
+      "entity": "乙公司",
+      "expected_direct_roles": [
+        "entrusted"
+      ],
+      "candidate_roles": [],
+      "clarification": null
+    },
+    {
+      "scenario": "商城向乙公司提供手机号，乙公司自主决定营销目的和处理方式。",
+      "entity": "乙公司",
+      "expected_direct_roles": [
+        "other_handler"
+      ],
+      "candidate_roles": [],
+      "clarification": null
+    },
+    {
+      "scenario": "甲公司与乙公司共同决定会员画像的目的和处理方式。",
+      "entity": "甲公司",
+      "expected_direct_roles": [
+        "joint"
+      ],
+      "candidate_roles": [],
+      "clarification": null
+    },
+    {
+      "scenario": "甲公司因合并向承继方乙公司转移会员资料。",
+      "entity": "乙公司",
+      "expected_direct_roles": [
+        "successor"
+      ],
+      "candidate_roles": [],
+      "clarification": null
+    },
+    {
+      "scenario": "父亲代十三岁的女儿办理账号，填写女儿的个人信息。",
+      "entity": "父亲",
+      "expected_direct_roles": [
+        "guardian"
+      ],
+      "candidate_roles": [],
+      "clarification": null
+    },
+    {
+      "scenario": "境内甲公司将客户资料发给境外乙公司，由乙公司按甲方约定处理。",
+      "entity": "乙公司",
+      "expected_direct_roles": [
+        "entrusted",
+        "overseas_recipient"
+      ],
+      "candidate_roles": [],
+      "clarification": null
+    }
+  ]
+}
