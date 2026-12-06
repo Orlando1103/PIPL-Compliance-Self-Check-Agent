@@ -6,10 +6,12 @@ from time import perf_counter
 from .config import load_settings, DEEPSEEK_URL, dump
 from .prompts import EXTRACT
 
-def model_call(prompt,payload,trace=None):
+def model_call(prompt,payload,trace=None,*,model_override=None):
     key, model = load_settings()
     if trace:
         model=trace.model
+    elif model_override is not None:
+        model=model_override
     if not key:
         raise ValueError("未配置模型密钥，可先使用本地法条检索。")
     base = DEEPSEEK_URL

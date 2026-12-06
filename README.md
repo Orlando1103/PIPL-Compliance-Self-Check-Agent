@@ -66,4 +66,4 @@ python -m unittest -v
 python -m evaluation.retrieval_eval
 ```
 
-端到端配对实验见 [十个场景的实验说明](evaluation/paired/README.md)。配置密钥后运行 `python -m evaluation.paired`。
+真实案例的法条识别与外部依据提示实验见 [实验说明](evaluation/README.md)。配置密钥后双击 evaluation/run.cmd 或运行 `python -m evaluation`。
