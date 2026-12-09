@@ -83,6 +83,20 @@ def normalize_activity(item,scene,lib):
         if value is not None and not isinstance(value,str):raise ValueError(k+".value 格式错误")
         q=evidence(v.get("quote"),k+".quote") if value or v.get("quote") else None
         a[k]=dict(value=value,quote=q)
+    context=item.get("context_evidence",[])
+    if not isinstance(context,list):raise ValueError("context_evidence 应为数组")
+    links=[]
+    relations={"prior_state","later_state","condition","purpose","identity","statement_source","other"}
+    for link in context:
+        if not isinstance(link,dict):raise ValueError("context_evidence 元素应为对象")
+        if link.get("relation") not in relations:raise ValueError("context_evidence.relation 无效")
+        description=link.get("description")
+        if not isinstance(description,str) or not description.strip():
+            raise ValueError("context_evidence.description 缺少关联说明")
+        record=dict(quote=evidence(link.get("quote"),"context_evidence.quote"),
+                    relation=link["relation"],description=description.strip())
+        if record not in links:links.append(record)
+    if links:a["context_evidence"]=links
     for k in ("sender_is_subject","receiver_is_subject"):
         a[k]=item.get(k) if type(item.get(k)) is bool else None
     return a
@@ -94,8 +108,21 @@ def analyze(lib,scene,call=model_call,trace=None):
     rows=[]
     reports=[]
     pending=[]
-    excerpts={f"S{i}":m.group().strip() for i,m in enumerate(re.finditer(r"[^。！？；\n]+[。！？；]?",scene),1) if m.group().strip()}
+    sentence_records=[(f"S{i}",m.group().strip(),m) for i,m in enumerate(
+        re.finditer(r"[^。！？；\n]+[。！？；]?",scene),1) if m.group().strip()]
+    excerpts={sid:text for sid,text,_ in sentence_records}
     args=dict(scenario=scene,roles=lib.vocab,actions=ACTIONS,evidence_sentences=excerpts)
+    extraction_attempts=[]
+    def extract_call(prompt,payload):
+        entry=dict(repair="invalid_activity" in payload,validation_error=payload.get("validation_error"))
+        extraction_attempts.append(entry)
+        try:
+            result=call(prompt,payload)
+            entry["response"]=result
+            return result
+        except (ValueError,TypeError,KeyError) as exc:
+            entry["error"]=str(exc)
+            raise
     def read_activity(item):
         # Model can reference a numbered original sentence instead of copying legal prose.
         if isinstance(item,dict):
@@ -106,16 +133,42 @@ def analyze(lib,scene,call=model_call,trace=None):
                     item[k]=excerpts.get(v,v)
                 elif isinstance(v,dict) and isinstance(v.get("quote"),str):
                     item[k]={**v,"quote":excerpts.get(v["quote"],v["quote"])}
-        return normalize_activity(item,scene,lib)
-    def unresolved(source,reason,activity=None):
+            if isinstance(item.get("context_evidence"),list):
+                links=[]
+                for link in item["context_evidence"]:
+                    if isinstance(link,dict):
+                        link=dict(link)
+                        sid=link.get("sentence_id")
+                        if sid is not None:
+                            if not isinstance(sid,str) or sid not in excerpts:
+                                raise ValueError("context_evidence.sentence_id 无效")
+                            if link.get("quote") not in (None,sid,excerpts[sid]):
+                                raise ValueError("context_evidence 的编号与原句不一致")
+                            link["quote"]=excerpts[sid]
+                        elif isinstance(link.get("quote"),str):
+                            link["quote"]=excerpts.get(link["quote"],link["quote"])
+                    links.append(link)
+                item["context_evidence"]=links
+        activity=normalize_activity(item,scene,lib)
+        for link in activity.get("context_evidence",[]):
+            link["sentence_ids"]=[sid for sid,text in excerpts.items() if link["quote"] in text or text in link["quote"]]
+        # Keep stable IDs and offsets alongside original quotes, including legacy output.
+        spans=[activity["quote"]]+[activity[k].get("quote") for k in (*SLOTS,*FIELDS)]
+        spans += [link["quote"] for link in activity.get("context_evidence",[])]
+        activity["evidence_sentences"]=[dict(id=sid,text=text,start=match.start()+len(match.group())-len(match.group().lstrip()),
+                                           end=match.end()-len(match.group())+len(match.group().rstrip()))
+            for sid,text,match in sentence_records if any(q and (q in text or text in q) for q in spans)]
+        return activity
+    def unresolved(source,reason,activity=None,audit=None):
         provisions=[lib.provision(i) for i in lib.search(source,limit=3)]
         pending.append(dict(id=f"待核验{len(pending)+1}",pending=reason,source=source,
-                            ci=activity,checks=[],provisions=provisions))
+                            ci=activity,checks=[],provisions=provisions,
+                            analysis_trace=audit if audit is not None else dict(extraction_attempts=extraction_attempts)))
     try:
         def envelope(obj):
             require(isinstance(obj["activities"],list))
             return obj["activities"]
-        raw=checked_call(call,EXTRACT,args,envelope)
+        raw=checked_call(extract_call,EXTRACT,args,envelope)
     except ValueError as exc:
         unresolved(scene,"CI 提取未完成："+str(exc))
         return pending
@@ -134,7 +187,7 @@ def analyze(lib,scene,call=model_call,trace=None):
             repairs_left-=1
             focused=dict(args,invalid_activity=item,validation_error=issue)
             try:
-                repair=call(EXTRACT+"\n上次输出未通过验证。只修复 invalid_activity 中报告的字段，返回仅含这一活动的 activities 数组。",focused)
+                repair=extract_call(EXTRACT+"\n上次输出未通过验证。只修复 invalid_activity 中报告的字段，返回仅含这一活动的 activities 数组。",focused)
                 require(isinstance(repair["activities"],list) and len(repair["activities"])==1)
                 activity=read_activity(repair["activities"][0])
             except (TypeError,KeyError,IndexError,AttributeError,ValueError) as exc:
@@ -156,7 +209,8 @@ def analyze(lib,scene,call=model_call,trace=None):
         if trace:
             trace.begin("法条检索与补全")
         start=perf_counter()
-        docs = lib.evidence(a)
+        audit=dict(extraction_attempts=extraction_attempts,activity=a,judgment_attempts=[],final_cited_ids=[])
+        docs = lib.evidence(a,scene=scene,audit=audit)
         if trace:
             trace.event("法条检索与补全",perf_counter()-start)
         log("判断中","候选规范单元 "+str(len(docs))+" 个")
@@ -166,8 +220,10 @@ def analyze(lib,scene,call=model_call,trace=None):
             require(isinstance(items,list) and items)
             for item in items:
                 require(item["status"] in STATUSES and all(isinstance(item[k],str) and item[k].strip() for k in ("issue","reason")))
-                require(isinstance(item["ids"],list) and item["ids"] and all(i in lookup for i in item["ids"]))
-                require(isinstance(item["facts"],list) and all(quoted(q,scene) for q in item["facts"]))
+                if not (isinstance(item["ids"],list) and item["ids"] and all(isinstance(i,str) and i in lookup for i in item["ids"])):
+                    raise ValueError("引用 ID 为空或不属于本活动候选法规")
+                if not (isinstance(item["facts"],list) and all(quoted(q,scene) for q in item["facts"])):
+                    raise ValueError("事实引文不是场景中的连续原文")
                 require(item["status"]=="信息不足" or bool(item["facts"]))
                 require(item["question"] is None or isinstance(item["question"],str))
                 require(item["status"]!="信息不足" or bool(item["question"]))
@@ -198,30 +254,48 @@ def analyze(lib,scene,call=model_call,trace=None):
             return items,views
         retained=[]
         def retain_checks(obj):
-            items=obj["checks"]
-            require(isinstance(items,list) and items)
+            attempt=dict(response=obj,rejected_checks=[],validation_error=None)
+            audit["judgment_attempts"].append(attempt)
+            items=obj.get("checks") if isinstance(obj,dict) else None
+            if not isinstance(items,list) or not items:
+                attempt["validation_error"]="checks 必须为非空数组"
+                require(False)
             invalid=False
             for item in items:
                 try:
                     checks({"checks":[item]})
-                except (TypeError,KeyError,ValueError):
+                except (TypeError,KeyError,ValueError) as exc:
+                    attempt["rejected_checks"].append(dict(check=item,reason=str(exc)))
                     invalid=True
                 else:
                     if item not in retained:
                         retained.append(item)
-            require(not invalid)
-            return validate(obj)
+            try:
+                require(not invalid)
+                return validate(obj)
+            except (TypeError,KeyError,ValueError) as exc:
+                attempt["validation_error"]=str(exc)
+                raise
         warning=None
         try:
-            items,views=checked_call(call,prompt,payload,retain_checks,lambda why:log("校验重试",why))
+            def judgment_call(prompt,payload):
+                try:
+                    return call(prompt,payload)
+                except (ValueError,TypeError,KeyError) as exc:
+                    audit["judgment_attempts"].append(dict(error=str(exc)))
+                    raise
+            items,views=checked_call(judgment_call,prompt,payload,retain_checks,lambda why:log("校验重试",why))
         except ValueError as exc:
             if not retained:
                 log("失败待核验",str(exc))
-                return None,(a["quote"],f"A{index} 未形成可验证的法律判断："+str(exc),a)
+                return None,(a["quote"],f"A{index} 未形成可验证的法律判断："+str(exc),a,audit)
             items,views=retained,[]
-            warning=(a["quote"],f"A{index} 部分核验项或角色建议未通过验证："+str(exc),a)
+            warning=(a["quote"],f"A{index} 部分核验项或角色建议未通过验证："+str(exc),a,audit)
         cited = dict.fromkeys(i for item in items for i in item["ids"])
-        report=dict(id=f"A{index}",ci=a,checks=items,provisions=[lookup[i] for i in cited])
+        audit["final_cited_ids"]=list(cited)
+        audit["uncited_candidate_ids"]=[i for i in lookup if i not in cited]
+        report=dict(id=f"A{index}",ci=a,checks=items,provisions=[lookup[i] for i in cited],
+                    analysis_trace=audit)
         if final:
             report["perspectives"]=views
         log("部分完成" if warning else "完成",f"已验证 {len(items)} 项")

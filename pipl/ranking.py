@@ -126,9 +126,11 @@ class Ranker:
             domain=self.units if candidates is None else candidates
             semantic=self.vectors.scores(expand(query), domain)
             peak=max(scores.values(),default=0) or 1
+            # Normalize every sparse score, including zero/missing vector matches.
+            scores={i:.75*score/peak for i,score in scores.items()}
             for i,similarity in semantic.items():
                 if similarity>0:
-                    scores[i]=.75*scores.get(i,0)/peak+.25*similarity
+                    scores[i]=scores.get(i,0)+.25*similarity
         hits=[]
         counts=Counter()
         while scores and len(hits)<limit:

@@ -4,7 +4,7 @@ import hashlib
 from .config import DATA
 from .ci import SLOTS, FIELDS
 
-from .ranking import Ranker
+from .ranking import Ranker, expand
 
 
 class Library:
@@ -49,11 +49,23 @@ class Library:
         return dict(id=i,article=a["article_no"],quote=a["source_quote"],
                     context=a["full_specification"],external_pending=n["parent"] in self.external)
 
-    def evidence(self,a):
+    def evidence(self,a,*,scene=None,audit=None):
+        # Preserve complete source spans; never turn a stitched query into a quotation.
+        quotes=[a["quote"]]+[a[k].get("quote") for k in (*SLOTS,*FIELDS)]
+        quotes += [e["quote"] for e in a.get("context_evidence",[])]
+        quotes=list(dict.fromkeys(q for q in quotes if q))
+        quotes=[q for q in quotes if not any(q != other and q in other for other in quotes)]
+        if scene is not None:
+            quotes.sort(key=lambda q:scene.find(q))
         role_ids = {r for k in SLOTS for r in a[k]["roles"]}
-        query = " ".join([a["quote"],a["action"],*(self.roles[r] for r in sorted(role_ids)),
-                          *(a[k]["value"] or "" for k in FIELDS)])
+        query = "\n".join(quotes)+"\n"+" ".join(filter(None,[
+            a.get("action_detail",a["action"]),
+            *(self.roles[r] for r in sorted(role_ids)),
+            *(a[k]["value"] for k in FIELDS)]))
         seeds = self.ranker.rank(query,7,a)
+        if audit is not None:
+            audit.update(version="evidence-v1",source_spans=quotes,query=query,
+                         expanded_query=expand(query),seed_ids=list(seeds))
         # 明示竞合路径；这些是检索提示，适用性留给判断阶段。
         parents = []
         receiver=a["receiver_role"]
@@ -87,4 +99,7 @@ class Library:
                         members=self.ranker.rank(query,3,a,members)
                     for i in members:
                         reasons.setdefault(i,"reference:"+ref["id"])
-        return [{**self.provision(i),"retrieved_by":why} for i,why in reasons.items()]
+        docs=[{**self.provision(i),"retrieved_by":why} for i,why in reasons.items()]
+        if audit is not None:
+            audit["candidates"]=docs
+        return docs

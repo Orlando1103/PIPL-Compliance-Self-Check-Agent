@@ -60,3 +60,16 @@ python -m evaluation.retrieval_eval
 | 另 5 个场景覆盖率 / MRR@7 | 100% / 1.000 | 100% / 1.000 |
 
 儿童健康场景的第29条从前七之外升到第七位，覆盖率因此提高。学习平台场景仍缺第6条；营销合作场景的第一名仍是第73条。另五个手工用例覆盖人事管理、公共场所摄像、已公开信息、保护负责人、大型平台义务，在确定融合权重后检查，未再据其调参。六个给定 CI 的活动用例在新旧两版均命中全部标注目标。实验只评估扩展前的候选排名，小样本上的变化不足以推断最终法律判断准确率。
+
+
+## 活动证据与查询追踪（B1/B2）
+
+活动检索将核心原句、角色与事实字段的依据句、context_evidence 关联原句去重后按原文顺序组织，再附加行为、角色和 CI 值。被完整依据覆盖的短摘录不重复计入。查询拼接仅用于检索，不作为连续原文引文。
+
+提取提示要求 context_evidence 使用原文句子编号，标注 prior_state、later_state、condition、purpose、identity、statement_source 或 other，并说明与当前活动的关联。编号、原句及关系类型由程序检查；关系的语义正确性仍需人工标注评估，程序不会证明模型关联必然正确。旧格式不含此字段时仍兼容。evidence_sentences 保存关联句编号及原文字符位置（start 包含、end 不包含）。
+
+每项报告的 analysis_trace 保存提取回复/修复记录、规范化活动、source_spans、query、expanded_query、seed_ids、完整 candidates、judgment_attempts、final_cited_ids 和 uncited_candidate_ids。失败待核验项也保留已有追踪。候选的 retrieved_by 标记首次纳入来源。judgment_attempts 保存模型回复、无效核验项及校验错误；调用失败记录错误。历史记录和实验 JSON 通过原有报告保存路径保留这些字段，不回填旧报告。
+
+诊断顺序：查看关联原句是否正确，再查 query 是否保留条件，检查 seed_ids/candidates 是否召回目标，最后检查模型回复、校验错误及 final_cited_ids。候选未引用不自动等于模型漏检，仍须判断其与活动是否相关。追踪目前在报告 JSON 中提供，未新增网页面板。
+
+本阶段未增加额外模型调用，未实现长文本分块或多查询融合。B2 的真实模型提取质量需要重新运行案例并人工检查；本地协议测试不能替代此评估。
