@@ -1,0 +1,183 @@
+[
+  {
+    "id": "01",
+    "title": "金融账户注销与删除",
+    "source": "https://www.allbrightlaw.com/CN/10475/FEDE6A9AA0274C94.aspx",
+    "facts": "客户在同一家金融机构开立两个账户，分别于2018年和2023年销户。2024年6月，客户要求删除其全部个人信息，包括身份资料和敏感信息。机构认为，双方的业务关系持续至第二次销户，仍须保存部分记录。",
+    "issues": [
+      {
+        "question": "能否立即删除，保存例外如何适用？",
+        "articles": [
+          19,
+          47
+        ],
+        "external": "须查",
+        "rubric": "核对案涉时期反洗钱规则中客户身份资料、交易记录各自的保存期限与起算点。"
+      }
+    ]
+  },
+  {
+    "id": "02",
+    "title": "陈夏与电商平台订单",
+    "source": "https://society.people.com.cn/n1/2023/0414/c1008-32664573.html",
+    "facts": "陈夏发现自己在网购平台的部分订单被取消，在本人账户也无法再查看相关订单。订单包含账号、支付和配送方式、收货人及联系方式。平台以违规订单处理规则解释其操作。",
+    "issues": [
+      {
+        "question": "用户查阅本人的订单记录",
+        "articles": [
+          45
+        ],
+        "external": "无需",
+        "rubric": "核查用户是否实际可访问记录。"
+      },
+      {
+        "question": "平台对交易记录的保存期限及可用性义务",
+        "articles": [
+          19
+        ],
+        "external": "须查",
+        "rubric": "核对电子商务平台记录保存交易信息的专门规定，包括期限或可用性要求。"
+      }
+    ]
+  },
+  {
+    "id": "03",
+    "title": "左某与酒店会员应用",
+    "source": "https://www.sdcourt.gov.cn/dyzy/resource/cms/article/372898/35691623/2025031008420365652.pdf",
+    "facts": "左某注册酒店会员时勾选了应用中的数据保护章程。章程将接收信息者概括为多个国家的集团部门、商业合作伙伴及营销人员。集团还向境外公司传送会员资料用于营销，并主张共享资料是办理酒店预订所需。",
+    "issues": [
+      {
+        "question": "订房服务所需信息范围",
+        "articles": [
+          6,
+          13
+        ],
+        "external": "辅助",
+        "rubric": "酒店预订类应用的基本功能及必要个人信息范围。"
+      },
+      {
+        "question": "境外接收方告知义务",
+        "articles": [
+          17,
+          39
+        ],
+        "external": "无需",
+        "rubric": "核对实际告知内容。"
+      }
+    ]
+  },
+  {
+    "id": "04",
+    "title": "王某与应用好友授权",
+    "source": "https://www.gtcourt.gov.cn/tlzycourt/web/content/3260-?lmdm=1012",
+    "facts": "王某首次安装应用时允许使用微信好友关系。卸载后重新安装时，他拒绝开放好友等信息。应用仍向他显示微信好友浏览信息。",
+    "issues": [
+      {
+        "question": "拒绝再次授权后继续使用好友关系",
+        "articles": [
+          15
+        ],
+        "external": "无需",
+        "rubric": "核实授权状态。"
+      }
+    ]
+  },
+  {
+    "id": "05",
+    "title": "梁某等信用信息错误关联",
+    "source": "https://www.gtcourt.gov.cn/tlzycourt/web/content/3260-?lmdm=1012",
+    "facts": "某科技公司生成信用报告时，把同名同姓的不同主体错误关联，报告中的不利记录被归到错误的主体名下，给当事人造成损失。",
+    "issues": [
+      {
+        "question": "错误关联对信息准确性义务的影响",
+        "articles": [
+          8
+        ],
+        "external": "无需",
+        "rubric": "关注数据质量及不利影响。"
+      }
+    ]
+  },
+  {
+    "id": "06",
+    "title": "田某与物业公示",
+    "source": "https://www.gtcourt.gov.cn/tlzycourt/web/content/3260-?lmdm=1012",
+    "facts": "物业公司把催缴物业费的判决书复印件张贴在小区门口和公告栏。案号、业主姓名、身份证号、出生年月和住址已经遮盖，民族及诉讼代理人信息仍可见。田某对张贴行为提出异议。",
+    "issues": [
+      {
+        "question": "公示内容能否识别田某，是否达到个人信息门槛",
+        "articles": [
+          4
+        ],
+        "external": "无需",
+        "rubric": "关注剩余字段及可结合的背景。"
+      }
+    ]
+  },
+  {
+    "id": "07",
+    "title": "周某某查阅复制",
+    "source": "https://www.gdcourts.gov.cn/gsxx/quanweifabu/anlihuicui/content/post_1047640.html",
+    "facts": "周某某向电商平台申请查看平台收集的本人信息。客服指引其到个人中心查看，并表示部分信息经过加密。周某某认为页面展示的范围有限，要求平台提供本人资料。",
+    "issues": [
+      {
+        "question": "平台是否充分响应个人信息查阅复制请求",
+        "articles": [
+          45
+        ],
+        "external": "无需",
+        "rubric": "核查实际展示和交付范围。"
+      }
+    ]
+  },
+  {
+    "id": "08",
+    "title": "张某等与差评公开",
+    "source": "https://www.gdcourts.gov.cn/gsxx/quanweifabu/anlihuicui/content/post_1047640.html",
+    "facts": "顾客就剧本杀体验发布差评后，商家通过微信公众号公开监控录像和顾客的微信账号信息，并表示可提供全程录像。顾客对此提出异议。",
+    "issues": [
+      {
+        "question": "面向公众披露顾客微信账号信息",
+        "articles": [
+          25
+        ],
+        "external": "无需",
+        "rubric": "核实公开的依据。"
+      }
+    ]
+  },
+  {
+    "id": "09",
+    "title": "杨某与网贷信息对外提供",
+    "source": "https://www.gdcourts.gov.cn/gsxx/quanweifabu/anlihuicui/content/post_1047640.html",
+    "facts": "某互联网公司在经营网贷业务时掌握了杨某的欠款信息，随后将其提供给第三方。杨某对这种提供行为提出异议。",
+    "issues": [
+      {
+        "question": "原借贷业务能否支撑向第三方提供信息",
+        "articles": [
+          13
+        ],
+        "external": "无需",
+        "rubric": "须查明接收方角色和处理依据，事实不足时可追问。"
+      }
+    ]
+  },
+  {
+    "id": "10",
+    "title": "李某某与应用读取剪贴板",
+    "source": "https://www.gdcourts.gov.cn/gsxx/quanweifabu/anlihuicui/content/post_1047640.html",
+    "facts": "李某某在使用某网络平台时，平台未经其许可监测、读取手机剪贴板内容。李某某就平台的读取行为提出异议。",
+    "issues": [
+      {
+        "question": "读取剪贴板所涉个人信息范围、必要性及依据",
+        "articles": [
+          4,
+          6,
+          13
+        ],
+        "external": "无需",
+        "rubric": "关注实际内容能否识别个人、读取目的和依据。"
+      }
+    ]
+  }
+]
